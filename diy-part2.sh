@@ -193,16 +193,6 @@ update_json_order "luci-app-daede" "*luci-app-daede*" "luci-app-daede.json" "adm
 # --- 2. honk (order: 20) ---
 update_json_order "luci-app-honk" "*luci-app-honk*" "luci-app-honk.json" "admin/services/honk" 20 ""
 
-# --- 3. lucky (order: 30) ---
-update_json_order "luci-app-lucky" "*luci-app-lucky*" "luci-app-lucky.json" "admin/services/lucky" 30 ""
-if package_selected "luci-app-lucky"; then
-  find package/ feeds/ -type f -path "*luci-app-lucky*" -name "lucky.lua" \
-    -exec sed -i -E 's/_([[:space:]]*\("Lucky"\)),[[:space:]]*-?[0-9]+/_("Lucky"), 30/g' {} + 2>/dev/null || true
-fi
-
-# --- 4. rtp2httpd (order: 40) ---
-update_json_order "luci-app-rtp2httpd" "*luci-app-rtp2httpd*" "luci-app-rtp2httpd.json" "admin/services/rtp2httpd" 40 ""
-
 # --- 5. iptv-seven-days (order: 50) ---
 if package_selected "luci-app-iptv-seven-days"; then
   find package/ feeds/ -type f -path "*luci-app-iptv-seven-days*menu.json" \
