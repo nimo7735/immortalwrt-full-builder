@@ -15,7 +15,7 @@
 - **官方隔离**：独家 `@daed` / `@honk` apk 软件源命名空间沙箱隔离与 `package-manager-call` 智能过滤，杜绝魔改包污染官方源
 - **防火墙**：100% 现代 Firewall4 (fw4) + Nftables + 双向 FullCone NAT1
 - **远程互联**：原生 Tailscale (`tailscale` + `luci-app-tailscale-community`)，已移除 WireGuard 及其单独依赖
-- **虚拟网卡**：内置内核级 TUN/TAP 驱动 (kmod-tun)，开箱支持 OpenVPN / Tailscale / ZeroTier / Mihomo / sing-box 及容器 TUN 隧道
+- **虚拟网卡**：内置内核级 TUN/TAP 驱动 (`kmod-tun`)，开箱支持 OpenVPN / Tailscale / ZeroTier / Mihomo / sing-box 及容器 TUN 隧道
 - **存储扩展**：集成 FUSE 3 全栈 (`kmod-fuse`, `libfuse3`, `fuse3-utils`)，Docker 容器联动秒变轻 NAS
 - **开机自愈**：`99-custom-settings` 自动识别物理网口、单网桥清理、自动创建 br-lan、TTYD 终端免密登录
 
@@ -26,14 +26,21 @@
 1. 进入当前 GitHub 仓库的 **Actions** 页面。
 2. 点击左侧工作流中的 **Build ImmortalWrt Firmware (Full)**。
 3. 点击右侧的 **Run workflow** 按钮，GitHub Actions 将自动分配云端构建机进行全速多核编译！
-4. 编译完成后，固件会自动在仓库的 **Releases** 中归档发布。
+4. 编译完成后，固件会自动在仓库的 **Releases** 中归档发布并同步上传至 OpenList 网盘。
 
 ---
 
 ## 📢 更新日志
 
+### 2027-01-02
+- **升级对齐官方 `ImmortalWrt 25.12.3`**：工作流 `EXPECTED_RELEASE`、`include/version.mk` 与官方软件源全面对齐最新稳定版 `25.12.3`（Linux 6.12 LTS）。
+- **修复 `luci-app-honk` / `luci-app-daede` 新版 `apk` `@tag` 热更新补丁**：适配上游 `luci-app-honk` 重写后的 `apk add --upgrade` 逻辑，并在从 `/etc/apk/world` 提取 `@daed` / `@honk` 标签时自动剥离可能残留的版本约束符（`=<>~`），确保 Web 面板一键热更新稳定生效。
+
+### 2026-12-21
+- **启用 Tailscale 并彻底移除 WireGuard 及专属依赖**：启用 `tailscale`、`luci-app-tailscale-community` 与显式 `kmod-tun`；彻底移除 WireGuard 本体及全部 12 项专属/传递依赖；服务菜单排序调整为 `Daede 10` → `Honk 20` → `Tailscale 30` → `UPnP 40` → `Docker 50`，并升级为精确键名匹配与回读强断言校验。
+
 ### 2026-12-13
-- **新增 OpenList 自动上传与历史旧文件清理**：工作流集成 .github/scripts/upload_openlist.py（支持 >10MB 分片上传），每次云端编译后自动将最新固件上传至 OpenList 目录并清理历史旧文件，始终保留最新固件。
+- **新增 OpenList 自动上传与历史旧文件清理**：工作流集成 `.github/scripts/upload_openlist.py`（支持 >10MB 分片上传），每次云端编译后自动将最新固件上传至 OpenList 目录并清理历史旧文件，始终保留最新固件。
 
 ### 2026-12-12
 - **彻底移除 Lucky 与 rtp2httpd**：从 `full.config`、构建脚本（`diy-part1.sh` / `diy-part2.sh`）及工作流（`.github/workflows/build-immortalwrt.yml`）中全面剔除 `lucky`（`luci-app-lucky` / `luci-i18n-lucky-zh-cn`）与 `rtp2httpd`（`luci-app-rtp2httpd`），保持固件更加轻量纯净。
