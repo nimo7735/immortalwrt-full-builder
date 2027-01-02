@@ -30,7 +30,7 @@ permissions:
 env:
   REPO_URL: https://github.com/immortalwrt/immortalwrt.git
   REPO_BRANCH: openwrt-25.12
-  EXPECTED_RELEASE: 25.12.2
+  EXPECTED_RELEASE: 25.12.3
   CONFIG_FILE: full.config
   DIY_P1_SH: diy-part1.sh
   DIY_P2_SH: diy-part2.sh
@@ -229,8 +229,8 @@ jobs:
         tag_name: ${{ env.RELEASE_TAG }}
         name: ${{ env.RELEASE_TAG }}
         body: |
-          ### 🔥 ImmortalWrt 25.12.2 x86_64 全能功能版 (Linux 6.12 LTS - full.config)
-          - **底座版本**：ImmortalWrt 25.12.2 (openwrt-25.12 官方最新维护分支)
+          ### 🔥 ImmortalWrt 25.12.3 x86_64 全能功能版 (Linux 6.12 LTS - full.config)
+          - **底座版本**：ImmortalWrt 25.12.3 (openwrt-25.12 官方最新维护分支)
           - **内核版本**：Linux 6.12 LTS (开启 CONFIG_KERNEL_DEBUG_INFO_BTF 原生 BTF)
           - **选用配置**：`full.config` (全量全能版)
           - **核心特性**：

@@ -1,4 +1,4 @@
-# 🔥 ImmortalWrt 25.12.2 x86_64 全能功能版自动化编译 (full.config)
+# 🔥 ImmortalWrt 25.12.3 x86_64 全能功能版自动化编译 (full.config)
 
 基于官方 **ImmortalWrt 25.12 稳定维护分支 (`openwrt-25.12`)** 与 **Linux 6.12 LTS 稳定内核**，采用全量功能配置 `full.config`，集成纯血原生 eBPF (Daede / Honk) 双引擎、突破 208KB 套接字限制、纯净现代 Firewall4 以及开机自愈网络适配。
 
@@ -7,7 +7,7 @@
 ---
 
 ## ⚡ 核心规格与特性
-- **固件底座**：ImmortalWrt 25.12.2 (同步官方 `openwrt-25.12` 分支最新代码与安全补丁)
+- **固件底座**：ImmortalWrt 25.12.3 (同步官方 `openwrt-25.12` 分支最新代码与安全补丁)
 - **编译配置**：`full.config`（全功能全量版）
 - **内核驱动**：Linux 6.12 LTS（硬核开启 `CONFIG_KERNEL_DEBUG_INFO_BTF=y` 原生 BTF）
 - **网络调优**：套接字收发缓冲跃升至 64MB (`99-custom-network-tuning.conf`)，突破 BDP 物理限制，单连接理论吞吐暴增 315 倍

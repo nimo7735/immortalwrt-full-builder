@@ -9,9 +9,9 @@ echo "=================================================="
 echo "--> 执行 DIY Part 2: 注入底层补丁与定制配置..."
 echo "=================================================="
 
-# 1. 确保版本号对齐为 25.12.2，保证与官方发布源及 distfeeds 完全兼容
+# 1. 确保版本号对齐为 25.12.3，保证与官方发布源及 distfeeds 完全兼容
 if [ -f "include/version.mk" ]; then
-  sed -i -E "s/25\.12-SNAPSHOT/25.12.2/g" include/version.mk 2>/dev/null || true
+  sed -i -E "s/25\.12-SNAPSHOT/25.12.3/g" include/version.mk 2>/dev/null || true
 fi
 
 # 2. 强化 include/scan.mk 扫描缓存覆盖，强制使用 mv -f 防止特定环境下终端提示卡死
@@ -69,7 +69,9 @@ for rel_path, bdir in targets:
 for upd_sh in package/custom-apps/openwrt-daede/luci-app-daede/root/usr/share/luci-app-daede/update-pkg.sh \
               package/custom-apps/openwrt-honk/luci-app-honk/root/usr/share/luci-app-honk/update-pkg.sh; do
   if [ -f "$upd_sh" ]; then
-    sed -i 's/constraint="\$PKG=\$ver"/tag=$(grep -E "^${PKG}@" \/etc\/apk\/world 2>\/dev\/null | head -1 | cut -d"@" -f2); if [ -n "$tag" ]; then constraint="${PKG}@${tag}=${ver}"; else constraint="${PKG}=${ver}"; fi/' "$upd_sh" 2>/dev/null || true
+    sed -i 's/constraint="\$PKG=\$ver"/tag=$(grep -E "^${PKG}@" \/etc\/apk\/world 2>\/dev\/null | head -1 | cut -d"@" -f2 | cut -d"=" -f1 | cut -d"<" -f1 | cut -d">" -f1 | cut -d"~" -f1); if [ -n "$tag" ]; then constraint="${PKG}@${tag}=${ver}"; else constraint="${PKG}=${ver}"; fi/' "$upd_sh" 2>/dev/null || true
+    sed -i 's/if ! apk add -s --upgrade "\$PKG"/tag=$(grep -E "^${PKG}@" \/etc\/apk\/world 2>\/dev\/null | head -1 | cut -d"@" -f2 | cut -d"=" -f1 | cut -d"<" -f1 | cut -d">" -f1 | cut -d"~" -f1); target_pkg="$PKG"; [ -n "$tag" ] \&\& target_pkg="${PKG}@${tag}"; if ! apk add -s --upgrade "$target_pkg"/' "$upd_sh" 2>/dev/null || true
+    sed -i 's/apk add --upgrade --wait 70 "\$PKG"/apk add --upgrade --wait 70 "${target_pkg:-$PKG}"/' "$upd_sh" 2>/dev/null || true
   fi
 done
 
